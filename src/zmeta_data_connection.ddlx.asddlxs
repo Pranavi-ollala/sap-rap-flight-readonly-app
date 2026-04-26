@@ -1,0 +1,75 @@
+@Metadata.layer: #PARTNER
+@UI.headerInfo : { 
+typeNamePlural:  'Connections',
+typeName: 'Connection'
+} 
+
+annotate entity ZI_Connection_PO
+    with 
+{
+
+@UI.facet: [ { type: #FIELDGROUP_REFERENCE ,
+                purpose: #STANDARD,
+                targetQualifier: 'fieldgroup',
+                label : 'General Information'
+                
+            } ,
+            { type: #IDENTIFICATION_REFERENCE,
+            purpose: #HEADER
+             },
+             { type: #LINEITEM_REFERENCE,
+             purpose: #STANDARD,
+             id: 'flight',
+             targetElement: '_Flight',
+             label: 'Flights Information',
+             position: 30 }
+]
+    @UI.selectionField: [ { position: 10 } ]
+    @UI.lineItem: [ { position: 10 } ]
+    @UI.identification: [ { position: 10 }]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup' ,position: 10} ]
+    @Search.defaultSearchElement: true  
+    CarrierId;
+    @UI.selectionField: [ { position: 20 } ]
+    @UI.lineItem: [ { position: 20 } ]
+    @UI.identification: [ { position: 20 }]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup',position: 20 } ]
+    @Search.defaultSearchElement: true
+    ConnectionId;
+    @UI.selectionField: [ { position: 30 } ]
+    @UI.lineItem: [ { position: 30 } ]
+    @UI.identification: [ { position: 30 }]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup' ,position: 30} ]
+    @Search.defaultSearchElement: true
+    @Consumption.valueHelpDefinition: [ { 
+    entity: { 
+    name : 'ZI_AIRPORT_INFO',
+    element: 'AirportId'  
+    }   
+    } ]
+    
+    AirportFromId;
+    @UI.selectionField: [ { position: 40 } ]
+    @UI.lineItem: [ { position: 40 } ]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup' ,position: 40} ]
+    @Search.defaultSearchElement: true
+    @Consumption.valueHelpDefinition: [ { 
+    entity: { 
+    name: 'ZI_AIRPORT_INFO',
+    element: 'AirportId'
+    
+    }
+    } ]
+    AirportToId;
+    @UI.lineItem: [ { position: 50 } ]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup',position: 50 } ]
+    @Search.defaultSearchElement: true
+    DepartureTime;
+    @UI.lineItem: [ { position: 60 } ]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup',position: 60 } ]
+    @Search.defaultSearchElement: true
+    ArrivalTime;
+    @UI.lineItem: [ { position: 70 } ]
+    @UI.fieldGroup: [ { qualifier : 'fieldgroup',position: 70 } ]
+    Distance;
+}

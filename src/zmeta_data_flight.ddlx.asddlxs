@@ -1,0 +1,21 @@
+@Metadata.layer: #PARTNER
+annotate entity ZI_FLIGHT_TECH_INFO
+    with 
+{   @UI.lineItem: [ { position: 10 } ]
+    CarrierId;
+    @UI.lineItem: [ { position: 11 } ]
+    ConnectionId;
+    @UI.lineItem: [ { position: 12 } ]
+    FlightDate;
+    @UI.lineItem: [ { position: 13 } ]
+    Price;
+    @UI.lineItem: [ { position: 14 } ]
+    CurrencyCode;
+    @UI.lineItem: [ { position: 15 } ]
+    PlaneTypeId;
+    @UI.lineItem: [ { position: 16 } ]
+    SeatsMax;
+    @UI.lineItem: [ { position: 17 } ]
+    SeatsOccupied;
+    
+}

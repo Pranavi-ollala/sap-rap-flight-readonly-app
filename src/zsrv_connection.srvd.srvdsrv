@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for connection'
+define service ZSRV_CONNECTION {
+  expose ZI_Connection_PO;
+  expose ZI_FLIGHT_TECH_INFO;
+}
